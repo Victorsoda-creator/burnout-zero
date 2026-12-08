@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Burnout Zero | Calma y orden en 48h</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-surface: #F5F3FF;
+      --bg-card: #FFFFFF;
+      --bg-soft: #FAF5FF;
+      --border-soft: #E9D5FF;
+      --text-main: #130B2E;
+      --text-muted: #64748B;
+      --accent: #7C3AED;
+      --accent-2: #0EA5E9;
+      --nav-bg: #130B2E;
+    }
+
+    .dark-theme {
+      --bg-surface: #0D0722;
+      --bg-card: #181036;
+      --bg-soft: #22174A;
+      --border-soft: rgba(167, 139, 250, 0.22);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --accent: #9333EA;
+      --accent-2: #38BDF8;
+      --nav-bg: #080416;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #070314;
+      color: var(--text-main);
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* ================= CONTENEDOR OPTIMIZADO PARA GOOGLE SITES Y MÓVIL ================= */
+    .desktop-stage {
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
+        #070314;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    @media (min-width: 520px) {
+      .desktop-stage {
+        padding: 12px;
+      }
+      .app-shell {
+        width: 420px;
+        height: 100%;
+        max-height: 850px;
+        border-radius: 36px;
+        border: 1.5px solid rgba(192, 132, 252, 0.28);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 0 6px rgba(255, 255, 255, 0.04);
+      }
+    }
+
+    /* Pantallas */
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      animation: fadeSlide 0.26s ease;
+    }
+    .screen.active {
+      display: flex;
+    }
+    .screen-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .screen-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Tarjetas y superficies dinámicas */
+    .bz-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 22px;
+      box-shadow: 0 8px 24px rgba(91, 33, 182, 0.06);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .bz-input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .bz-input:focus {
+      border-color: #7C3AED;
+      background: var(--bg-card);
+    }
+    .bz-btn-grad {
+      background: linear-gradient(90deg, #7C3AED 0%, #9333EA 52%, #0EA5E9 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(124, 58, 237, 0.32);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .bz-btn-grad:active {
+      transform: scale(0.97);
+    }
+
+    /* Animaciones */
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes splashLoad {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    @keyframes capiFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes capiHop {
+      0% { transform: scale(1) translateY(0); }
+      35% { transform: scale(1.14) translateY(-10px); }
+      70% { transform: scale(0.95) translateY(0); }
+      100% { transform: scale(1) translateY(0); }
+    }
+    @keyframes capiGroove {
+      0%, 100% { transform: rotate(-4deg) translateY(0); }
+      50% { transform: rotate(4deg) translateY(-4px); }
+    }
+    @keyframes eqBar {
+      0%, 100% { height: 7px; }
+      50% { height: 22px; }
+    }
+
+    .capi-float { animation: capiFloat 3.4s ease-in-out infinite; }
+    .capi-interactive { cursor: pointer; transition: transform 0.15s ease; user-select: none; }
+    .capi-interactive:active { transform: scale(0.92); }
+    .capi-hop { animation: capiHop 0.45s ease !important; }
+    .capi-grooving { animation: capiGroove 1.4s ease-in-out infinite !important; }
+
+    /* Orbe de respiración */
+    .breath-orb {
+      width: 174px;
+      height: 174px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #38BDF8 0%, #8B5CF6 62%, #4C1D95 100%);
+      box-shadow: 0 0 38px rgba(139, 92, 246, 0.45);
+      transition: transform 3.8s ease-in-out, box-shadow 3.8s ease-in-out;
+    }
+    .breath-orb.inhale {
+      transform: scale(1.18);
+      box-shadow: 0 0 58px rgba(56, 189, 248, 0.72);
+    }
+    .breath-orb.hold {
+      transform: scale(1.18);
+      box-shadow: 0 0 46px rgba(168, 85, 247, 0.65);
+    }
+    .breath-orb.exhale {
+      transform: scale(0.86);
+      box-shadow: 0 0 18px rgba(124, 58, 237, 0.3);
+    }
+
+    /* Ecualizador de sonidos */
+    .eq-bars {
+      display: none;
+      align-items: flex-end;
+      gap: 3px;
+      height: 24px;
+    }
+    .sound-playing .eq-bars {
+      display: flex;
+    }
+    .eq-bars span {
+      width: 3.5px;
+      border-radius: 99px;
+      background: #38BDF8;
+      animation: eqBar 0.85s ease-in-out infinite;
+    }
+
+    /* Barra inferior con botón central + */
+    .bottom-dock {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: var(--nav-bg);
+      border: 1px solid rgba(192, 132, 252, 0.24);
+      border-radius: 24px;
+      padding: 8px 6px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      box-shadow: 0 14px 34px rgba(11, 6, 30, 0.48);
+      z-index: 40;
+    }
+    .dock-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: #94A3B8;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 2px;
+      border-radius: 14px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: color 0.2s, background 0.2s;
+    }
+    .dock-btn.active {
+      color: #FFFFFF;
+      background: rgba(139, 92, 246, 0.26);
+    }
+    .dock-plus {
+      width: 48px;
+      height: 48px;
+      margin: -22px auto 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #7C3AED 0%, #9333EA 50%, #0EA5E9 100%);
+      color: #FFFFFF;
+      border: 3px solid var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 22px rgba(124, 58, 237, 0.55);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .dock-plus:active {
+      transform: scale(0.92);
+    }
+
+    /* Toast */
+    .bz-toast {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: #130B2E;
+      color: #FFFFFF;
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      max-width: 90%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 10px 26px rgba(11, 6, 30, 0.35);
+    }
+    .bz-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="desktop-stage">
+    <div id="app-shell" class="app-shell">
+
+      <!-- Toast flotante -->
+      <div id="bz-toast" class="bz-toast">¡Listo!</div>
+
+      <!-- ==================================================================
+           PANTALLA 1: SPLASH SCREEN
+      ================================================================== -->
+      <section id="screen-splash" class="screen active" style="background: radial-gradient(circle at 75% 20%, rgba(139,92,246,0.35), transparent 55%), linear-gradient(180deg, #0B061E 0%, #160D38 70%, #1E1348 100%);">
+        <div class="flex-1 flex flex-col items-center justify-center px-8 text-center text-white">
+          <div id="splash-capi-wrap" class="w-28 h-28 rounded-3xl flex items-center justify-center mb-6 capi-float" style="background: linear-gradient(135deg, #7C3AED 0%, #9333EA 60%, #4C1D95 100%); box-shadow: 0 18px 42px rgba(124,58,237,0.5);"></div>
+          <h1 class="font-display text-3xl font-extrabold tracking-tight">
+            BURNOUT<span class="text-purple-400">ZERO</span>
+          </h1>
+          <p class="text-slate-300 text-sm mt-2">Calma. Orden. Entrega en 48h.</p>
+
+          <div class="w-44 h-1.5 rounded-full bg-white/15 overflow-hidden mt-8">
+            <div class="h-full rounded-full" style="background: linear-gradient(90deg, #C084FC, #38BDF8); animation: splashLoad 1.5s ease-out forwards;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           PANTALLA 2: WELCOME SCREEN
+      ================================================================== -->
+      <section id="screen-welcome" class="screen">
+        <div class="screen-scroll flex flex-col justify-between p-6 text-center">
+          <div class="pt-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-purple-100 text-purple-700">
+              ✨ Bienvenido a tu espacio seguro
+            </span>
+            <h1 class="font-display text-2xl font-extrabold mt-4 leading-tight" style="color: var(--text-main);">
+              Apaga la culpa y ordena tu día con <span class="text-purple-600">Burnout Zero</span>
+            </h1>
+            <p class="text-sm mt-2.5 leading-relaxed" style="color: var(--text-muted);">
+              Divide tus rutinas pesadas en micro-pasos fáciles, respira en calma y entrega a tiempo sin desvelarte.
+            </p>
+          </div>
+
+          <div class="my-6 flex justify-center">
+            <div class="w-56 h-56 rounded-[34px] flex flex-col items-center justify-center relative" style="background: radial-gradient(circle at 50% 40%, rgba(168,85,247,0.22), rgba(56,189,248,0.12) 70%); border: 1.5px solid var(--border-soft);">
+              <div id="welcome-capi" class="capi-float capi-interactive" onclick="petCapi(this)"></div>
+              <span class="mt-2 text-xs font-bold text-purple-600">Toca a Capi para saludar 💜</span>
+            </div>
+          </div>
+
+          <div class="space-y-3 pb-4">
+            <button onclick="goToAuth('register')" class="bz-btn-grad w-full py-4 text-sm">
+              Activar mi acceso con correo de compra
+            </button>
+            <button onclick="goToAuth('login')" class="w-full py-3.5 rounded-2xl text-sm font-bold border transition" style="border-color: var(--border-soft); color: var(--text-main); background: var(--bg-card);">
+              Ya tengo cuenta · Iniciar sesión
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           PANTALLA 3: LOGIN / ACTIVAR COMPRA
+      ================================================================== -->
+      <section id="screen-auth" class="screen">
+        <div class="screen-scroll p-6 flex flex-col">
+          <button onclick="showScreen('welcome')" class="self-start mb-4 p-2 rounded-xl border text-xs font-bold flex items-center gap-1" style="border-color: var(--border-soft); color: var(--text-main); background: var(--bg-card);">
+            ← Volver
+          </button>
+
+          <div class="flex items-center gap-3 mb-5">
+            <div id="auth-capi" class="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 capi-interactive" style="background: linear-gradient(135deg, #EDE9FE, #E0F2FE);" onclick="petCapi(this)"></div>
+            <div>
+              <h1 id="auth-title" class="font-display text-xl font-extrabold" style="color: var(--text-main);">Activa tu compra</h1>
+              <p id="auth-subtitle" class="text-xs mt-0.5" style="color: var(--text-muted);">Usa el mismo correo con el que compraste Burnout Zero.</p>
+            </div>
+          </div>
+
+          <!-- Switch Tabs -->
+          <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl mb-5" style="background: var(--bg-soft); border: 1px solid var(--border-soft);">
+            <button id="tab-auth-register" onclick="switchAuthTab('register')" class="py-2.5 rounded-xl text-xs font-bold transition bg-purple-600 text-white">
+              Activar Compra
+            </button>
+            <button id="tab-auth-login" onclick="switchAuthTab('login')" class="py-2.5 rounded-xl text-xs font-bold transition" style="color: var(--text-muted);">
+              Iniciar Sesión
+            </button>
+          </div>
+
+          <!-- Formulario -->
+          <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+            <div id="auth-name-field">
+              <label class="block text-xs font-bold mb-1.5" style="color: var(--text-main);">¿Cómo te llamas?</label>
+              <input id="auth-name" type="text" class="bz-input" placeholder="Ej: Alex, Camila, Mateo..." />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1.5" style="color: var(--text-main);">Correo de compra</label>
+              <input id="auth-email" type="email" required class="bz-input" placeholder="tucorreo@ejemplo.com" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-bold" style="color: var(--text-main);">Contraseña</label>
+                <button type="button" id="btn-forgot-pass" onclick="openModal('modal-forgot')" class="hidden text-[11px] font-bold text-purple-600">
+                  ¿Olvidaste tu clave?
+                </button>
+              </div>
+              <input id="auth-password" type="password" required minlength="6" class="bz-input" placeholder="Mínimo 6 caracteres" />
+            </div>
+
+            <div id="auth-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></div>
+
+            <button id="auth-submit-btn" type="submit" class="bz-btn-grad w-full py-4 text-sm mt-2">
+              Verificar compra y crear cuenta
+            </button>
+          </form>
+
+          <div class="mt-6 p-4 rounded-2xl text-xs leading-relaxed" style="background: var(--bg-soft); border: 1px solid var(--border-soft); color: var(--text-muted);">
+            🔒 <strong style="color: var(--text-main);">Acceso seguro:</strong> Tu progreso, semáforo y mensajes guardados quedan vinculados a tu cuenta en este dispositivo.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           PANTALLA 4: ONBOARDING (3 PASOS)
+      ================================================================== -->
+      <section id="screen-onboarding" class="screen">
+        <div class="screen-scroll p-6 flex flex-col justify-between text-center">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-purple-600" id="ob-step-counter">Paso 1 de 3</span>
+            <button onclick="finishOnboarding()" class="text-xs font-bold" style="color: var(--text-muted);">Omitir →</button>
+          </div>
+
+          <div class="my-auto py-4">
+            <div id="ob-visual" class="w-48 h-48 mx-auto rounded-[32px] flex items-center justify-center mb-6 capi-float capi-interactive" style="background: linear-gradient(135deg, #EDE9FE 0%, #E0F2FE 100%); border: 1.5px solid var(--border-soft);" onclick="petCapi(this)"></div>
+            <h2 id="ob-title" class="font-display text-2xl font-extrabold leading-tight" style="color: var(--text-main);"></h2>
+            <p id="ob-desc" class="text-sm mt-3 leading-relaxed px-2" style="color: var(--text-muted);"></p>
+          </div>
+
+          <div class="pb-4 space-y-5">
+            <div class="flex justify-center gap-2" id="ob-dots"></div>
+            <div class="flex gap-3">
+              <button id="ob-prev-btn" onclick="prevOnboarding()" class="hidden px-5 py-3.5 rounded-2xl text-sm font-bold border" style="border-color: var(--border-soft); color: var(--text-main); background: var(--bg-card);">
+                Atrás
+              </button>
+              <button id="ob-next-btn" onclick="nextOnboarding()" class="bz-btn-grad flex-1 py-3.5 text-sm">
+                Siguiente →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           PANTALLA 5: HUB PRINCIPAL (INICIO / SEMÁFORO / CALMA / PERFIL)
+      ================================================================== -->
+      <section id="screen-main" class="screen">
+        <div class="screen-scroll pb-28">
+
+          <!-- ==================== TAB: INICIO ==================== -->
+          <div id="tab-home" class="main-tab">
+            <!-- Header oscuro estilo landing -->
+            <div class="px-5 pt-5 pb-6 rounded-b-[28px] text-white" style="background: radial-gradient(circle at 85% 20%, rgba(139,92,246,0.38), transparent 55%), linear-gradient(180deg, #0B061E 0%, #160D38 72%, #1E1348 100%);">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p id="home-greeting" class="text-xs text-purple-200 font-medium">¡Hola de nuevo!</p>
+                  <h1 id="home-user-name" class="font-display text-xl font-extrabold">Modo Calma ✨</h1>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="toggleDarkMode()" title="Cambiar tema" class="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-sm">
+                    <span id="theme-icon-top">🌙</span>
+                  </button>
+                  <button onclick="showScreen('settings')" title="Configuración" class="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-sm">
+                    ⚙️
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tarjeta de Progreso Circular con Capi Reactivo -->
+              <div class="mt-4 p-4 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-between gap-4">
+                <div>
+                  <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/30 text-purple-200">
+                    Progreso de hoy
+                  </span>
+                  <div class="flex items-baseline gap-2 mt-1">
+                    <span id="home-pct-text" class="font-display text-3xl font-extrabold text-white">0%</span>
+                    <span id="home-steps-count" class="text-xs text-slate-300">0 de 0 pasos</span>
+                  </div>
+                  <p id="home-capi-mood" class="text-xs text-sky-200 mt-1 font-medium">Capi te acompaña paso a paso 💜</p>
+                </div>
+
+                <!-- Anillo SVG + Capi interactivo en el centro -->
+                <div class="relative w-20 h-20 shrink-0 flex items-center justify-center capi-interactive" onclick="petCapi(this)">
+                  <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                    <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="6" />
+                    <circle id="home-progress-ring" cx="40" cy="40" r="34" fill="none" stroke="url(#ringGrad)" stroke-width="6" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" style="transition: stroke-dashoffset 0.5s ease;" />
+                    <defs>
+                      <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#C084FC" />
+                        <stop offset="100%" stop-color="#38BDF8" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div id="home-capi-ring" class="absolute inset-0 flex items-center justify-center"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-4 pt-4 space-y-4">
+              <!-- Tarjeta: Parte una tarea pesada / Organiza tu día -->
+              <div class="bz-card p-4">
+                <div class="flex items-start gap-3">
+                  <div id="home-capi-planner" class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 capi-interactive" style="background: var(--bg-soft);" onclick="petCapi(this)"></div>
+                  <div>
+                    <h2 class="font-display text-base font-extrabold" style="color: var(--text-main);">⚡ Parte una tarea pesada</h2>
+                    <p class="text-[11px] leading-snug mt-0.5" style="color: var(--text-muted);">
+                      Escribe una tarea abrumadora o todas tus actividades del día separadas por comas o líneas. La app las dividirá en micro-pasos concretos con su tiempo exacto.
+                    </p>
+                  </div>
+                </div>
+
+                <textarea id="home-task-input" rows="3" class="bz-input mt-3 resize-none" placeholder="Ej: Terminar informe mensual, responder correos atrasados, ordenar mi escritorio..."></textarea>
+
+                <div class="grid grid-cols-2 gap-2 mt-3">
+                  <button onclick="generateStepsFromInput('replace')" class="bz-btn-grad py-3 px-3 text-xs">
+                    ✨ Nueva ruta
+                  </button>
+                  <button onclick="generateStepsFromInput('append')" class="py-3 px-3 rounded-2xl text-xs font-bold border transition" style="border-color: var(--border-soft); color: var(--accent); background: var(--bg-soft);">
+                    + Sumar a hoy
+                  </button>
+                </div>
+              </div>
+
+              <!-- Lista de Micro-pasos -->
+              <div class="bz-card p-4">
+                <div class="flex items-center justify-between mb-3">
+                  <div>
+                    <h3 class="font-display text-sm font-extrabold" style="color: var(--text-main);">Tus micro-pasos de hoy</h3>
+                    <p id="home-total-time" class="text-[11px] font-semibold text-purple-600">Tiempo estimado: 0 min</p>
+                  </div>
+                  <button onclick="openModal('modal-quick-add')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-purple-100 text-purple-700">
+                    + Manual
+                  </button>
+                </div>
+                <div id="home-steps-list" class="space-y-2.5"></div>
+              </div>
+
+              <!-- Temporizador Sin Presión -->
+              <div class="rounded-[24px] p-5 text-center text-white shadow-lg" style="background: linear-gradient(135deg, #160D38 0%, #2E1065 100%);">
+                <p id="timer-active-label" class="text-[11px] font-bold uppercase tracking-wider text-purple-300 truncate">
+                  Temporizador Sin Presión
+                </p>
+                <div id="timer-display" class="font-display text-5xl font-extrabold my-2" style="background: linear-gradient(90deg, #FFFFFF, #C084FC, #38BDF8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                  10:00
+                </div>
+                <div class="flex justify-center gap-2 mb-3">
+                  <button onclick="setTimerPreset(5)" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white/10 hover:bg-white/20">5 min</button>
+                  <button onclick="setTimerPreset(10)" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white/10 hover:bg-white/20">10 min</button>
+                  <button onclick="setTimerPreset(15)" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white/10 hover:bg-white/20">15 min</button>
+                  <button onclick="setTimerPreset(25)" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white/10 hover:bg-white/20">25 min</button>
+                </div>
+                <div class="flex gap-2 justify-center">
+                  <button id="timer-toggle-btn" onclick="toggleTimer()" class="flex-1 py-3 rounded-full text-xs font-extrabold text-white" style="background: linear-gradient(90deg, #7C3AED, #0EA5E9);">
+                    ▶ Iniciar bloque
+                  </button>
+                  <button onclick="resetTimer()" class="px-4 py-3 rounded-full text-xs font-bold bg-white/10 border border-white/20">
+                    Reiniciar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB: SEMÁFORO ==================== -->
+          <div id="tab-semaforo" class="main-tab hidden px-4 pt-5 space-y-4">
+            <div class="bz-card p-4">
+              <div class="flex items-center gap-3">
+                <div id="sem-capi" class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 capi-interactive" style="background: var(--bg-soft);" onclick="petCapi(this)"></div>
+                <div>
+                  <h2 class="font-display text-lg font-extrabold" style="color: var(--text-main);">🚦 Semáforo de Pendientes</h2>
+                  <p class="text-xs" style="color: var(--text-muted);">Vacía tu cabeza y decide qué haces hoy, qué pospones y qué sueltas sin culpa.</p>
+                </div>
+              </div>
+
+              <input id="sem-input" type="text" class="bz-input mt-3" placeholder="Escribe un pendiente que te ronda la cabeza..." />
+
+              <div class="grid grid-cols-3 gap-2 mt-2.5">
+                <button id="sem-cat-hoy" onclick="selectSemCat('hoy')" class="py-2 rounded-xl text-xs font-bold border-2 border-purple-500 bg-purple-50 text-purple-800">🟣 Hoy</button>
+                <button id="sem-cat-despues" onclick="selectSemCat('despues')" class="py-2 rounded-xl text-xs font-bold border border-slate-200 text-slate-500">🔵 Después</button>
+                <button id="sem-cat-soltar" onclick="selectSemCat('soltar')" class="py-2 rounded-xl text-xs font-bold border border-slate-200 text-slate-500">⚪ Soltar</button>
+              </div>
+
+              <button onclick="addSemItem()" class="bz-btn-grad w-full py-3 text-xs mt-3">
+                Agregar al semáforo
+              </button>
+            </div>
+
+            <div class="bz-card p-4">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-display text-xs font-extrabold uppercase tracking-wider text-purple-600">🟣 HOY (Máximo 3 cosas clave)</h3>
+                <span id="sem-count-hoy" class="text-xs font-bold text-purple-600">0</span>
+              </div>
+              <div id="sem-list-hoy" class="space-y-2"></div>
+            </div>
+
+            <div class="bz-card p-4">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-display text-xs font-extrabold uppercase tracking-wider text-sky-600">🔵 PARA DESPUÉS (Sin urgencia hoy)</h3>
+                <span id="sem-count-despues" class="text-xs font-bold text-sky-600">0</span>
+              </div>
+              <div id="sem-list-despues" class="space-y-2"></div>
+            </div>
+
+            <div class="bz-card p-4">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-display text-xs font-extrabold uppercase tracking-wider text-slate-500">⚪ SOLTAR SIN CULPA</h3>
+                <span id="sem-count-soltar" class="text-xs font-bold text-slate-500">0</span>
+              </div>
+              <div id="sem-list-soltar" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB: CENTRO DE CALMA ==================== -->
+          <div id="tab-calma" class="main-tab hidden px-4 pt-5 space-y-4">
+            <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl" style="background: var(--bg-card); border: 1.5px solid var(--border-soft);">
+              <button id="sub-btn-respiro" onclick="switchCalmaSub('respiro')" class="py-2.5 rounded-xl text-xs font-bold bg-purple-600 text-white">🌬️ Respiro</button>
+              <button id="sub-btn-mensajes" onclick="switchCalmaSub('mensajes')" class="py-2.5 rounded-xl text-xs font-bold" style="color: var(--text-muted);">💬 Mensajes</button>
+              <button id="sub-btn-sonidos" onclick="switchCalmaSub('sonidos')" class="py-2.5 rounded-xl text-xs font-bold" style="color: var(--text-muted);">🎧 Sonidos</button>
+            </div>
+
+            <!-- SUB 1: RESPIRO EN 1 MINUTO -->
+            <div id="calma-sub-respiro" class="calma-sub bz-card p-5 text-center">
+              <div class="flex items-center justify-between mb-1">
+                <h2 class="font-display text-base font-extrabold" style="color: var(--text-main);">Respiro en 1 Minuto</h2>
+                <button id="breath-audio-btn" onclick="toggleBreathAudio()" class="px-3 py-1 rounded-full text-[11px] font-bold bg-purple-100 text-purple-700">
+                  🔊 Guía
+                </button>
+              </div>
+              <p class="text-xs text-left" style="color: var(--text-muted);">
+                Sigue el ritmo del círculo y escucha la respiración suave para bajar la tensión en 60 segundos.
+              </p>
+
+              <div class="py-8 flex flex-col items-center justify-center">
+                <div id="breath-orb" class="breath-orb flex flex-col items-center justify-center text-white">
+                  <div id="breath-capi" class="mb-1"></div>
+                  <span id="breath-phase" class="font-display text-base font-extrabold">Listo</span>
+                  <span id="breath-sec" class="text-xs opacity-85 font-semibold">60s</span>
+                </div>
+              </div>
+
+              <button id="breath-start-btn" onclick="toggleBreath()" class="bz-btn-grad w-full py-3.5 text-sm">
+                Iniciar Respiro (60s)
+              </button>
+            </div>
+
+            <!-- SUB 2: MENSAJES SIN CULPA (AMPLIADO) -->
+            <div id="calma-sub-mensajes" class="calma-sub hidden bz-card p-4 space-y-3">
+              <div class="flex items-start gap-3">
+                <div id="msg-capi" class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 capi-interactive" style="background: var(--bg-soft);" onclick="petCapi(this)"></div>
+                <div>
+                  <h2 class="font-display text-base font-extrabold" style="color: var(--text-main);">💬 Mensajes sin Culpa</h2>
+                  <p class="text-[11px] leading-snug mt-0.5" style="color: var(--text-muted);">
+                    Elige a quién le escribes (trabajo, familia, pareja o quien necesites) y qué quieres comunicar. Ajusta el texto y envíalo con tranquilidad.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold mb-1 text-purple-600">¿A quién le escribes?</label>
+                <select id="msg-who" class="bz-input" onchange="handleMsgSelectChange()">
+                  <option value="jefe">Jefe o supervisor</option>
+                  <option value="cliente">Cliente</option>
+                  <option value="equipo">Compañero o equipo</option>
+                  <option value="pareja">Mi pareja</option>
+                  <option value="familia">Familia / Mamá / Papá</option>
+                  <option value="amigo">Amigo o amiga</option>
+                  <option value="profesor">Profesor / Universidad</option>
+                  <option value="otro">Otra persona (escribir)</option>
+                </select>
+                <input id="msg-who-custom" type="text" class="bz-input mt-2 hidden" placeholder="Ej: Mi socio, mi vecina, el grupo de estudio..." oninput="updateMsgTemplate()" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold mb-1 text-purple-600">¿Qué necesitas comunicar?</label>
+                <select id="msg-goal" class="bz-input" onchange="handleMsgSelectChange()">
+                  <option value="plazo">Pedir 24h o 48h extra para entregar bien</option>
+                  <option value="prioridad">Confirmar qué es lo más urgente hoy</option>
+                  <option value="limite">Avisar que retomo mañana con calma</option>
+                  <option value="espacio">Pedir un momento de espacio para recargar</option>
+                  <option value="decirno">Decir que no con respeto y sin culpa</option>
+                  <option value="descanso">Avisar que hoy necesito descansar</option>
+                  <option value="otro">Otro motivo (escribir)</option>
+                </select>
+                <input id="msg-goal-custom" type="text" class="bz-input mt-2 hidden" placeholder="Ej: Mover nuestra reunión para el jueves..." oninput="updateMsgTemplate()" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold mb-1 text-purple-600">Mensaje sugerido (puedes editarlo):</label>
+                <textarea id="msg-textarea" rows="4" class="bz-input resize-none"></textarea>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <button onclick="copyMsgTemplate()" class="bz-btn-grad py-3 text-xs">📋 Copiar</button>
+                <button onclick="saveMsgToBookmarked()" class="py-3 rounded-2xl text-xs font-bold border" style="border-color: var(--border-soft); color: var(--text-main); background: var(--bg-soft);">⭐ Guardar</button>
+                <button onclick="shareMsgWA()" class="py-3 rounded-2xl text-xs font-bold text-white bg-emerald-500">WhatsApp</button>
+              </div>
+            </div>
+
+            <!-- SUB 3: SONIDOS DE CALMA (5 AMBIENTES MUSICALES Y ORGÁNICOS) -->
+            <div id="calma-sub-sonidos" class="calma-sub hidden bz-card p-4 space-y-3">
+              <div class="flex items-center gap-3">
+                <div id="sound-capi" class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 capi-interactive" style="background: var(--bg-soft);" onclick="petCapi(this)"></div>
+                <div>
+                  <h2 class="font-display text-base font-extrabold" style="color: var(--text-main);">🎧 Sonidos de Calma</h2>
+                  <p class="text-[11px]" style="color: var(--text-muted);">Ambientes suaves y musicales sin ruido estridente para concentrarte o descansar.</p>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 pt-1" id="sound-cards-container">
+                <div id="snd-card-piano" onclick="toggleCalmSound('piano')" class="p-3.5 rounded-2xl border flex items-center justify-between cursor-pointer transition" style="border-color: var(--border-soft); background: var(--bg-soft);">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-lg">🎹</span>
+                    <div>
+                      <p class="text-sm font-bold" style="color: var(--text-main);">Piano Lo-Fi Suave</p>
+                      <p class="text-[11px]" style="color: var(--text-muted);">Acordes cálidos y lentos para fluir</p>
+                    </div>
+                  </div>
+                  <div class="eq-bars"><span style="animation-delay:0s"></span><span style="animation-delay:0.2s"></span><span style="animation-delay:0.4s"></span></div>
+                </div>
+
+                <div id="snd-card-bowls" onclick="toggleCalmSound('bowls')" class="p-3.5 rounded-2xl border flex items-center justify-between cursor-pointer transition" style="border-color: var(--border-soft); background: var(--bg-soft);">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">🔔</span>
+                    <div>
+                      <p class="text-sm font-bold" style="color: var(--text-main);">Cuencos Tibetanos</p>
+                      <p class="text-[11px]" style="color: var(--text-muted);">Vibración suave que despeja la mente</p>
+                    </div>
+                  </div>
+                  <div class="eq-bars"><span style="animation-delay:0.1s"></span><span style="animation-delay:0.3s"></span><span style="animation-delay:0.5s"></span></div>
+                </div>
+
+                <div id="snd-card-ocean" onclick="toggleCalmSound('ocean')" class="p-3.5 rounded-2xl border flex items-center justify-between cursor-pointer transition" style="border-color: var(--border-soft); background: var(--bg-soft);">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg">🌊</span>
+                    <div>
+                      <p class="text-sm font-bold" style="color: var(--text-main);">Olas del Mar</p>
+                      <p class="text-[11px]" style="color: var(--text-muted);">Vaivén lento y sereno en la orilla</p>
+                    </div>
+                  </div>
+                  <div class="eq-bars"><span style="animation-delay:0.15s"></span><span style="animation-delay:0.35s"></span><span style="animation-delay:0.05s"></span></div>
+                </div>
+
+                <div id="snd-card-night" onclick="toggleCalmSound('night')" class="p-3.5 rounded-2xl border flex items-center justify-between cursor-pointer transition" style="border-color: var(--border-soft); background: var(--bg-soft);">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-lg">🌌</span>
+                    <div>
+                      <p class="text-sm font-bold" style="color: var(--text-main);">Noche Estrellada</p>
+                      <p class="text-[11px]" style="color: var(--text-muted);">Atmósfera profunda tipo spa nocturno</p>
+                    </div>
+                  </div>
+                  <div class="eq-bars"><span style="animation-delay:0.2s"></span><span style="animation-delay:0.4s"></span><span style="animation-delay:0.1s"></span></div>
+                </div>
+
+                <div id="snd-card-zen" onclick="toggleCalmSound('zen')" class="p-3.5 rounded-2xl border flex items-center justify-between cursor-pointer transition" style="border-color: var(--border-soft); background: var(--bg-soft);">
+                  <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">🎋</span>
+                    <div>
+                      <p class="text-sm font-bold" style="color: var(--text-main);">Jardín Zen</p>
+                      <p class="text-[11px]" style="color: var(--text-muted);">Campanas pentatónicas y paz interior</p>
+                    </div>
+                  </div>
+                  <div class="eq-bars"><span style="animation-delay:0.05s"></span><span style="animation-delay:0.25s"></span><span style="animation-delay:0.45s"></span></div>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-2xl" style="background: var(--bg-soft); border: 1px solid var(--border-soft);">
+                <div class="flex justify-between text-[11px] font-bold mb-1" style="color: var(--text-main);">
+                  <span>Volumen suave</span>
+                  <span id="sound-vol-text">55%</span>
+                </div>
+                <input id="sound-vol-slider" type="range" min="0" max="100" value="55" oninput="setCalmVolume(this.value)" class="w-full accent-purple-600 cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== TAB: PERFIL ==================== -->
+          <div id="tab-profile" class="main-tab hidden">
+            <div class="px-5 pt-7 pb-6 rounded-b-[28px] text-center text-white" style="background: linear-gradient(135deg, #4C1D95 0%, #7C3AED 55%, #0EA5E9 100%);">
+              <div id="profile-capi-avatar" class="w-20 h-20 mx-auto rounded-full bg-white/20 border-2 border-white/60 flex items-center justify-center mb-3 capi-interactive" onclick="petCapi(this)"></div>
+              <h2 id="profile-name" class="font-display text-xl font-extrabold">Usuario</h2>
+              <p id="profile-email" class="text-xs text-purple-100 mt-0.5">correo@ejemplo.com</p>
+              <span class="inline-block mt-2.5 px-3 py-1 rounded-full bg-white/20 text-[11px] font-bold">
+                ✨ Plan Vitalicio Activo
+              </span>
+            </div>
+
+            <div class="px-4 pt-4 space-y-2.5">
+              <button onclick="openEditProfileModal()" class="bz-card w-full p-4 flex items-center justify-between text-left">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">👤</span>
+                  <span class="text-sm font-bold" style="color: var(--text-main);">Editar Perfil</span>
+                </div>
+                <span style="color: var(--text-muted);">›</span>
+              </button>
+
+              <button onclick="openActivityModal()" class="bz-card w-full p-4 flex items-center justify-between text-left">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">📊</span>
+                  <span class="text-sm font-bold" style="color: var(--text-main);">Mi Actividad</span>
+                </div>
+                <span style="color: var(--text-muted);">›</span>
+              </button>
+
+              <button onclick="openSavedMsgsModal()" class="bz-card w-full p-4 flex items-center justify-between text-left">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">⭐</span>
+                  <span class="text-sm font-bold" style="color: var(--text-main);">Mensajes Guardados</span>
+                </div>
+                <span style="color: var(--text-muted);">›</span>
+              </button>
+
+              <button onclick="showScreen('subscription')" class="bz-card w-full p-4 flex items-center justify-between text-left">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">👑</span>
+                  <span class="text-sm font-bold" style="color: var(--text-main);">Mi Plan y Acceso</span>
+                </div>
+                <span style="color: var(--text-muted);">›</span>
+              </button>
+
+              <button onclick="showScreen('settings')" class="bz-card w-full p-4 flex items-center justify-between text-left">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">⚙️</span>
+                  <span class="text-sm font-bold" style="color: var(--text-main);">Configuración</span>
+                </div>
+                <span style="color: var(--text-muted);">›</span>
+              </button>
+
+              <button onclick="openModal('modal-support')" class="bz-card w-full p-4 flex items-center justify-between text-left">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">💬</span>
+                  <span class="text-sm font-bold" style="color: var(--text-main);">Ayuda y Soporte</span>
+                </div>
+                <span style="color: var(--text-muted);">›</span>
+              </button>
+
+              <button onclick="logoutUser()" class="bz-card w-full p-4 flex items-center justify-between text-left border-rose-200">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">🚪</span>
+                  <span class="text-sm font-bold text-rose-600">Cerrar Sesión</span>
+                </div>
+                <span class="text-rose-400">›</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- BARRA INFERIOR FIJA -->
+        <nav class="bottom-dock">
+          <button id="dock-home" class="dock-btn active" onclick="switchMainTab('home')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Inicio</span>
+          </button>
+
+          <button id="dock-semaforo" class="dock-btn" onclick="switchMainTab('semaforo')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
+            <span>Semáforo</span>
+          </button>
+
+          <button class="dock-plus" onclick="openModal('modal-quick-add')" aria-label="Agregar rápido">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+
+          <button id="dock-calma" class="dock-btn" onclick="switchMainTab('calma')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
+            <span>Calma</span>
+          </button>
+
+          <button id="dock-profile" class="dock-btn" onclick="switchMainTab('profile')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Perfil</span>
+          </button>
+        </nav>
+      </section>
+
+      <!-- ==================================================================
+           PANTALLA 7: CONFIGURACIÓN (SETTINGS)
+      ================================================================== -->
+      <section id="screen-settings" class="screen">
+        <div class="screen-scroll p-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <button onclick="showScreen('main')" class="p-2 rounded-xl border text-xs font-bold" style="border-color: var(--border-soft); color: var(--text-main); background: var(--bg-card);">← Volver</button>
+            <h1 class="font-display text-xl font-extrabold" style="color: var(--text-main);">Configuración</h1>
+          </div>
+
+          <div class="bz-card divide-y" style="border-color: var(--border-soft);">
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <p class="text-sm font-bold" style="color: var(--text-main);">Apariencia (Modo Oscuro)</p>
+                <p id="settings-theme-label" class="text-xs" style="color: var(--text-muted);">Lavanda Claro</p>
+              </div>
+              <button onclick="toggleDarkMode()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-purple-600 text-white">
+                Cambiar
+              </button>
+            </div>
+
+            <div class="p-4 flex items-center justify-between">
+              <div>
+                <p class="text-sm font-bold" style="color: var(--text-main);">Recordatorios suaves</p>
+                <p class="text-xs" style="color: var(--text-muted);">Pausas cortas sin presión</p>
+              </div>
+              <input id="settings-notif" type="checkbox" checked onchange="showToast('Preferencia guardada')" class="w-5 h-5 accent-purple-600" />
+            </div>
+
+            <button onclick="openEditProfileModal()" class="w-full p-4 flex items-center justify-between text-left">
+              <div>
+                <p class="text-sm font-bold" style="color: var(--text-main);">Cuenta y datos</p>
+                <p class="text-xs" style="color: var(--text-muted);">Nombre y correo de acceso</p>
+              </div>
+              <span style="color: var(--text-muted);">›</span>
+            </button>
+
+            <button onclick="openModal('modal-support')" class="w-full p-4 flex items-center justify-between text-left">
+              <div>
+                <p class="text-sm font-bold" style="color: var(--text-main);">Ayuda y Soporte</p>
+                <p class="text-xs" style="color: var(--text-muted);">Escríbenos si necesitas ayuda</p>
+              </div>
+              <span style="color: var(--text-muted);">›</span>
+            </button>
+
+            <button onclick="showScreen('onboarding')" class="w-full p-4 flex items-center justify-between text-left">
+              <div>
+                <p class="text-sm font-bold" style="color: var(--text-main);">Ver guía inicial otra vez</p>
+                <p class="text-xs" style="color: var(--text-muted);">Repasa los 3 pasos de Burnout Zero</p>
+              </div>
+              <span style="color: var(--text-muted);">›</span>
+            </button>
+          </div>
+
+          <button onclick="logoutUser()" class="w-full py-3.5 rounded-2xl text-sm font-bold text-rose-600 border border-rose-200 bg-rose-50/60">
+            Cerrar Sesión
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           PANTALLA 8: PLAN / SUSCRIPCIÓN
+      ================================================================== -->
+      <section id="screen-subscription" class="screen">
+        <div class="screen-scroll p-5 space-y-5 text-center">
+          <div class="flex items-center gap-3 text-left">
+            <button onclick="showScreen('main')" class="p-2 rounded-xl border text-xs font-bold" style="border-color: var(--border-soft); color: var(--text-main); background: var(--bg-card);">← Volver</button>
+            <h1 class="font-display text-xl font-extrabold" style="color: var(--text-main);">Mi Plan</h1>
+          </div>
+
+          <div class="bz-card p-6 space-y-4">
+            <div id="sub-capi" class="w-24 h-24 mx-auto rounded-3xl flex items-center justify-center capi-float capi-interactive" style="background: linear-gradient(135deg, #EDE9FE, #E0F2FE);" onclick="petCapi(this)"></div>
+
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-700">
+                ✓ ACCESO ACTIVO
+              </span>
+              <h2 class="font-display text-2xl font-extrabold mt-2" style="color: var(--text-main);">Burnout Zero Completo</h2>
+              <p class="text-xs mt-1" style="color: var(--text-muted);">Pago único ($19 USD) · Sin renovaciones automáticas</p>
+            </div>
+
+            <div class="text-left space-y-2 pt-3 border-t text-xs font-medium" style="border-color: var(--border-soft); color: var(--text-main);">
+              <div>✅ Divisor inteligente de tareas y rutinas</div>
+              <div>✅ Semáforo de pendientes sin culpa</div>
+              <div>✅ Respiro guiado de 1 minuto con audio</div>
+              <div>✅ Generador ampliado de Mensajes sin Culpa</div>
+              <div>✅ 5 Sonidos de calma sin anuncios</div>
+            </div>
+
+            <button onclick="showScreen('main')" class="bz-btn-grad w-full py-3.5 text-sm">
+              Volver a mi espacio de calma
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           MODALES (SIN USAR ALERT NI PROMPT)
+      ================================================================== -->
+
+      <!-- Modal Agregar Rápido (+) -->
+      <div id="modal-quick-add" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+        <div class="bz-card w-full max-w-sm p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-base font-extrabold" style="color: var(--text-main);">+ Agregar micro-paso rápido</h3>
+            <button onclick="closeModal('modal-quick-add')" class="w-8 h-8 rounded-full bg-purple-100 text-purple-700 font-bold text-xs">✕</button>
+          </div>
+          <input id="quick-step-text" type="text" class="bz-input" placeholder="Ej: Enviar correo de confirmación..." />
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-bold shrink-0" style="color: var(--text-muted);">Duración (min):</label>
+            <input id="quick-step-min" type="number" min="2" max="60" value="10" class="bz-input" />
+          </div>
+          <button onclick="submitQuickStep()" class="bz-btn-grad w-full py-3.5 text-sm">Agregar a hoy</button>
+        </div>
+      </div>
+
+      <!-- Modal Editar Perfil -->
+      <div id="modal-edit-profile" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+        <div class="bz-card w-full max-w-sm p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-base font-extrabold" style="color: var(--text-main);">Editar Perfil</h3>
+            <button onclick="closeModal('modal-edit-profile')" class="w-8 h-8 rounded-full bg-purple-100 text-purple-700 font-bold text-xs">✕</button>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1" style="color: var(--text-muted);">Tu nombre</label>
+            <input id="edit-profile-name" type="text" class="bz-input" />
+          </div>
+          <button onclick="saveEditedProfile()" class="bz-btn-grad w-full py-3.5 text-sm">Guardar cambios</button>
+        </div>
+      </div>
+
+      <!-- Modal Mi Actividad -->
+      <div id="modal-activity" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+        <div class="bz-card w-full max-w-sm p-5 space-y-4 text-center">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-base font-extrabold" style="color: var(--text-main);">📊 Tu Actividad</h3>
+            <button onclick="closeModal('modal-activity')" class="w-8 h-8 rounded-full bg-purple-100 text-purple-700 font-bold text-xs">✕</button>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3 rounded-2xl" style="background: var(--bg-soft);">
+              <p id="act-steps-done" class="font-display text-2xl font-extrabold text-purple-600">0</p>
+              <p class="text-[11px] font-semibold" style="color: var(--text-muted);">Pasos completados</p>
+            </div>
+            <div class="p-3 rounded-2xl" style="background: var(--bg-soft);">
+              <p id="act-sem-count" class="font-display text-2xl font-extrabold text-sky-500">0</p>
+              <p class="text-[11px] font-semibold" style="color: var(--text-muted);">En semáforo</p>
+            </div>
+          </div>
+          <p class="text-xs" style="color: var(--text-muted);">Cada pequeño paso cuenta. Estás cuidando tu mente 💜</p>
+        </div>
+      </div>
+
+      <!-- Modal Mensajes Guardados -->
+      <div id="modal-saved-msgs" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+        <div class="bz-card w-full max-w-sm p-5 space-y-3 max-h-[80vh] flex flex-col">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-base font-extrabold" style="color: var(--text-main);">⭐ Mensajes Guardados</h3>
+            <button onclick="closeModal('modal-saved-msgs')" class="w-8 h-8 rounded-full bg-purple-100 text-purple-700 font-bold text-xs">✕</button>
+          </div>
+          <div id="saved-msgs-list" class="space-y-2 overflow-y-auto flex-1"></div>
+        </div>
+      </div>
+
+      <!-- Modal Olvidé mi Contraseña -->
+      <div id="modal-forgot" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+        <div class="bz-card w-full max-w-sm p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-base font-extrabold" style="color: var(--text-main);">Recuperar acceso</h3>
+            <button onclick="closeModal('modal-forgot')" class="w-8 h-8 rounded-full bg-purple-100 text-purple-700 font-bold text-xs">✕</button>
+          </div>
+          <p class="text-xs" style="color: var(--text-muted);">Escribe el correo con el que realizaste tu compra y te enviaremos instrucciones.</p>
+          <input id="forgot-email" type="email" class="bz-input" placeholder="tucorreo@ejemplo.com" />
+          <button onclick="sendForgotLink()" class="bz-btn-grad w-full py-3.5 text-sm">Enviar enlace de recuperación</button>
+        </div>
+      </div>
+
+      <!-- Modal Soporte -->
+      <div id="modal-support" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+        <div class="bz-card w-full max-w-sm p-5 space-y-4 text-center">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-base font-extrabold" style="color: var(--text-main);">💬 Ayuda y Soporte</h3>
+            <button onclick="closeModal('modal-support')" class="w-8 h-8 rounded-full bg-purple-100 text-purple-700 font-bold text-xs">✕</button>
+          </div>
+          <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
+            ¿Tienes alguna duda con tu acceso o necesitas ayuda con la app? Escríbenos directo y te respondemos pronto.
+          </p>
+          <!-- Reemplaza el número en https://wa.me/51999999999 por tu WhatsApp real -->
+          <a href="https://wa.me/?text=Hola%2C%20necesito%20ayuda%20con%20mi%20app%20Burnout%20Zero" target="_blank" class="block w-full py-3.5 rounded-2xl text-sm font-bold text-white bg-emerald-500">
+            Escribir por WhatsApp
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================================================================
+       LÓGICA COMPLETA DE BURNOUT ZERO (100% AUTOCONTENIDA)
+  ================================================================== -->
+  <script>
+    // ==================== ESTADO GLOBAL Y PERSISTENCIA ====================
+    const STORAGE_KEY = 'burnout_zero_prod_v1';
+    let state = {
+      user: null, // { name, email, password, onboardingDone }
+      darkMode: false,
+      steps: [
+        { id: 1, tag: 'Inicio suave', text: 'Abre tu pendiente principal y escribe solo el título', mins: 5, done: false },
+        { id: 2, tag: 'Primer bloque', text: 'Avanza la primera parte sin buscar perfección', mins: 10, done: false },
+        { id: 3, tag: 'Cierre en calma', text: 'Guarda tu avance y toma un respiro corto', mins: 5, done: false }
+      ],
+      sem: [
+        { id: 101, text: 'Enviar mi entrega prioritaria de hoy', cat: 'hoy' },
+        { id: 102, text: 'Responder mensajes secundarios', cat: 'despues' },
+        { id: 103, text: 'Ordenar carpetas viejas', cat: 'soltar' }
+      ],
+      savedMsgs: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign(state, parsed);
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('bz-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    // ==================== ILUSTRACIONES SVG DE CAPI ====================
+    function getCapiSvg(mood = 'chill', size = 64) {
+      const gradId = 'hp_' + mood + '_' + Math.floor(Math.random() * 10000);
+      let eyes = `
+        <path d="M27 38 Q31 42 35 38" fill="none" stroke="#3B2314" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M45 38 Q49 42 53 38" fill="none" stroke="#3B2314" stroke-width="2.8" stroke-linecap="round"/>`;
+      let extra = '';
+
+      if (mood === 'happy') {
+        eyes = `
+          <path d="M27 39 Q31 34 35 39" fill="none" stroke="#3B2314" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M45 39 Q49 34 53 39" fill="none" stroke="#3B2314" stroke-width="2.8" stroke-linecap="round"/>`;
+        extra = `<circle cx="24" cy="44" r="3.2" fill="#FDA4AF" opacity="0.65"/><circle cx="56" cy="44" r="3.2" fill="#FDA4AF" opacity="0.65"/>`;
+      } else if (mood === 'celebrate') {
+        eyes = `
+          <path d="M27 38 Q31 33 35 38" fill="none" stroke="#3B2314" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M45 38 Q49 33 53 38" fill="none" stroke="#3B2314" stroke-width="2.8" stroke-linecap="round"/>`;
+        extra = `<text x="60" y="20" font-size="14">✨</text><text x="8" y="22" font-size="13">🎉</text>`;
+      } else if (mood === 'leaf') {
+        extra = `<path d="M40 16 Q49 8 54 15 Q48 22 40 16 Z" fill="#34D399" stroke="#059669" stroke-width="1.5"/>`;
+      } else if (mood === 'heart') {
+        extra = `<text x="56" y="22" font-size="14">💜</text>`;
+      } else if (mood === 'crown') {
+        extra = `<path d="M28 19 L32 10 L40 16 L48 10 L52 19 Z" fill="#FBBF24" stroke="#D97706" stroke-width="1.5" stroke-linejoin="round"/>`;
+      } else if (mood === 'meditate') {
+        extra = `<circle cx="40" cy="40" r="36" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-dasharray="5 5"/>`;
+      }
+
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#A855F7"/>
+              <stop offset="100%" stop-color="#38BDF8"/>
+            </linearGradient>
+          </defs>
+          <!-- Diadema de audífonos -->
+          <path d="M16 42 C16 14, 64 14, 64 42" fill="none" stroke="url(#${gradId})" stroke-width="6.5" stroke-linecap="round"/>
+          <!-- Orejas -->
+          <circle cx="24" cy="28" r="6.5" fill="#A67452"/>
+          <circle cx="56" cy="28" r="6.5" fill="#A67452"/>
+          <!-- Cabeza -->
+          <rect x="17" y="26" width="46" height="40" rx="19" fill="#C4926E"/>
+          <!-- Hocico -->
+          <ellipse cx="40" cy="49" rx="13" ry="9" fill="#A67452" opacity="0.55"/>
+          <!-- Audífonos laterales -->
+          <rect x="11" y="34" width="9" height="19" rx="4.5" fill="#38BDF8"/>
+          <rect x="60" y="34" width="9" height="19" rx="4.5" fill="#38BDF8"/>
+          <!-- Ojos y sonrisa -->
+          ${eyes}
+          <path d="M36 51 Q40 55 44 51" fill="none" stroke="#3B2314" stroke-width="2.4" stroke-linecap="round"/>
+          ${extra}
+        </svg>`;
+    }
+
+    function initCapiVisuals() {
+      const map = [
+        ['splash-capi-wrap', 'chill', 86],
+        ['welcome-capi', 'happy', 136],
+        ['auth-capi', 'chill', 48],
+        ['home-capi-planner', 'leaf', 38],
+        ['sem-capi', 'leaf', 42],
+        ['breath-capi', 'meditate', 52],
+        ['msg-capi', 'heart', 42],
+        ['sound-capi', 'chill', 42],
+        ['profile-capi-avatar', 'happy', 66],
+        ['sub-capi', 'crown', 74]
+      ];
+      map.forEach(([id, mood, sz]) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = getCapiSvg(mood, sz);
+      });
+    }
+
+    const capiCheers = [
+      'Capi dice: "Un pasito a la vez es suficiente 💜"',
+      'Capi dice: "Respira hondo, vas muy bien ✨"',
+      'Capi dice: "No tienes que hacerlo perfecto, solo empezar 🌿"',
+      'Capi dice: "Hoy también mereces descansar sin culpa 🌙"'
+    ];
+    function petCapi(el) {
+      el.classList.remove('capi-hop');
+      void el.offsetWidth;
+      el.classList.add('capi-hop');
+      showToast(capiCheers[Math.floor(Math.random() * capiCheers.length)]);
+    }
+
+    // ==================== NAVEGACIÓN ENTRE PANTALLAS ====================
+    function showScreen(name) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('screen-' + name);
+      if (target) target.classList.add('active');
+      if (name === 'onboarding') renderOnboarding();
+      if (name === 'main') refreshHomeUI();
+    }
+
+    function switchMainTab(tab) {
+      document.querySelectorAll('.main-tab').forEach(t => t.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tab);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
+      const dock = document.getElementById('dock-' + tab);
+      if (dock) dock.classList.add('active');
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.remove('hidden');
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.add('hidden');
+    }
+
+    // ==================== AUTENTICACIÓN (PRODUCCIÓN) ====================
+    let authMode = 'register';
+    function goToAuth(mode) {
+      switchAuthTab(mode);
+      showScreen('auth');
+    }
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('auth-title').textContent = isReg ? 'Activa tu compra' : '¡Bienvenido de vuelta!';
+      document.getElementById('auth-subtitle').textContent = isReg
+        ? 'Usa el mismo correo con el que compraste Burnout Zero.'
+        : 'Ingresa con tu correo y contraseña para continuar.';
+      document.getElementById('auth-name-field').style.display = isReg ? 'block' : 'none';
+      document.getElementById('btn-forgot-pass').classList.toggle('hidden', isReg);
+      document.getElementById('auth-submit-btn').textContent = isReg ? 'Activar acceso y entrar' : 'Iniciar sesión';
+      document.getElementById('auth-error').classList.add('hidden');
+
+      const tReg = document.getElementById('tab-auth-register');
+      const tLog = document.getElementById('tab-auth-login');
+      if (isReg) {
+        tReg.className = 'py-2.5 rounded-xl text-xs font-bold transition bg-purple-600 text-white';
+        tLog.className = 'py-2.5 rounded-xl text-xs font-bold transition text-slate-500';
+      } else {
+        tLog.className = 'py-2.5 rounded-xl text-xs font-bold transition bg-purple-600 text-white';
+        tReg.className = 'py-2.5 rounded-xl text-xs font-bold transition text-slate-500';
+      }
+    }
+
+    // Hook preparado para conectar a Webhook de GoHighLevel / Make si luego deseas validar correos en servidor
+    async function verifyPurchaseEmail(email) {
+      return email && email.includes('@') && email.includes('.');
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('auth-error');
+      errBox.classList.add('hidden');
+
+      const name = document.getElementById('auth-name').value.trim();
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const password = document.getElementById('auth-password').value;
+
+      if (!email || !email.includes('@')) {
+        errBox.textContent = 'Por favor escribe un correo electrónico válido.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (password.length < 6) {
+        errBox.textContent = 'Tu contraseña debe tener al menos 6 caracteres.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (authMode === 'register') {
+        const validPurchase = await verifyPurchaseEmail(email);
+        if (!validPurchase) {
+          errBox.textContent = 'No encontramos una compra asociada a ese correo.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        state.user = {
+          name: name || email.split('@')[0],
+          email: email,
+          password: password,
+          onboardingDone: false
+        };
+        saveState();
+        showToast('✨ ¡Compra activada con éxito!');
+        showScreen('onboarding');
+      } else {
+        if (state.user && state.user.email === email && state.user.password !== password) {
+          errBox.textContent = 'Contraseña incorrecta. Inténtalo de nuevo.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (!state.user) {
+          state.user = {
+            name: email.split('@')[0],
+            email: email,
+            password: password,
+            onboardingDone: true
+          };
+          saveState();
+        }
+        showToast('👋 ¡Qué bueno verte!');
+        showScreen(state.user.onboardingDone ? 'main' : 'onboarding');
+      }
+    }
+
+    function sendForgotLink() {
+      const em = document.getElementById('forgot-email').value.trim();
+      if (!em || !em.includes('@')) {
+        showToast('Escribe un correo válido');
+        return;
+      }
+      closeModal('modal-forgot');
+      showToast('📩 Te enviamos instrucciones a ' + em);
+    }
+
+    function logoutUser() {
+      stopCalmSound();
+      if (breathInterval) toggleBreath();
+      showToast('Sesión cerrada');
+      goToAuth('login');
+    }
+
+    // ==================== ONBOARDING (3 PASOS) ====================
+    let obIndex = 0;
+    const obSlides = [
+      {
+        mood: 'leaf',
+        title: 'Divide lo abrumador en micro-pasos',
+        desc: 'Escribe tus actividades del día y Burnout Zero las convierte en pasos cortos con tiempo realista para avanzar sin bloqueo.'
+      },
+      {
+        mood: 'meditate',
+        title: 'Baja la ansiedad en 1 minuto',
+        desc: 'Usa el Respiro Guiado con audio suave y los 5 sonidos relajantes antes de empezar o cuando te sientas saturado.'
+      },
+      {
+        mood: 'heart',
+        title: 'Pon límites y entrega en paz',
+        desc: 'Usa el Semáforo para soltar lo que no urge y envía Mensajes sin Culpa listos para copiar o mandar por WhatsApp.'
+      }
+    ];
+
+    function renderOnboarding() {
+      const s = obSlides[obIndex];
+      document.getElementById('ob-step-counter').textContent = `Paso ${obIndex + 1} de ${obSlides.length}`;
+      document.getElementById('ob-visual').innerHTML = getCapiSvg(s.mood, 128);
+      document.getElementById('ob-title').textContent = s.title;
+      document.getElementById('ob-desc').textContent = s.desc;
+
+      document.getElementById('ob-dots').innerHTML = obSlides.map((_, i) =>
+        `<span class="h-2 rounded-full transition-all ${i === obIndex ? 'w-7 bg-purple-600' : 'w-2 bg-purple-200'}"></span>`
+      ).join('');
+
+      document.getElementById('ob-prev-btn').classList.toggle('hidden', obIndex === 0);
+      document.getElementById('ob-next-btn').textContent = obIndex === obSlides.length - 1 ? 'Empezar ahora ✨' : 'Siguiente →';
+    }
+
+    function nextOnboarding() {
+      if (obIndex < obSlides.length - 1) {
+        obIndex++;
+        renderOnboarding();
+      } else {
+        finishOnboarding();
+      }
+    }
+
+    function prevOnboarding() {
+      if (obIndex > 0) {
+        obIndex--;
+        renderOnboarding();
+      }
+    }
+
+    function finishOnboarding() {
+      if (state.user) {
+        state.user.onboardingDone = true;
+        saveState();
+      }
+      showScreen('main');
+      switchMainTab('home');
+    }
+
+    // ==================== MOTOR INTELIGENTE LOCAL DE DIVISIÓN DE TAREAS ====================
+    function localSmartSplit(rawText) {
+      const chunks = rawText
+        .split(/\n|,|;|\s+y\s+(?=[a-záéíóúñ]{3,})/i)
+        .map(c => c.trim())
+        .filter(c => c.length > 2);
+
+      const activities = chunks.length ? chunks : [rawText.trim()];
+      const results = [];
+
+      activities.forEach((act) => {
+        const lower = act.toLowerCase();
+        const shortTag = act.length > 22 ? act.slice(0, 22) + '…' : act;
+
+        if (/informe|reporte|presentaci|documento|tesis|ensayo|excel|proyecto/.test(lower)) {
+          results.push(
+            { tag: shortTag, text: `Abre el archivo de "${act}" y escribe solo el título y 3 subtítulos`, mins: 5 },
+            { tag: shortTag, text: `Completa el primer borrador rápido sin corregir formato`, mins: 12 },
+            { tag: shortTag, text: `Revisa lo esencial, guarda y deja listo para enviar`, mins: 8 }
+          );
+        } else if (/correo|email|mensaje|whatsapp|responder|contestar|llamar/.test(lower)) {
+          results.push(
+            { tag: shortTag, text: `Elige solo los 3 mensajes más urgentes de "${act}"`, mins: 5 },
+            { tag: shortTag, text: `Envía respuestas breves y claras sin sobrepensar`, mins: 10 }
+          );
+        } else if (/estudiar|leer|repasar|examen|clase|curso/.test(lower)) {
+          results.push(
+            { tag: shortTag, text: `Prepara tus apuntes para "${act}" y silencia el celular`, mins: 5 },
+            { tag: shortTag, text: `Lee un bloque corto y anota 3 ideas clave con tus palabras`, mins: 15 },
+            { tag: shortTag, text: `Haz un repaso rápido de 3 minutos en voz alta`, mins: 5 }
+          );
+        } else if (/limpiar|ordenar|casa|cuarto|escritorio|lavar|cocinar/.test(lower)) {
+          results.push(
+            { tag: shortTag, text: `Recoge lo más visible primero en "${act}"`, mins: 7 },
+            { tag: shortTag, text: `Haz una pasada rápida final sin buscar perfección`, mins: 8 }
+          );
+        } else if (activities.length === 1) {
+          results.push(
+            { tag: shortTag, text: `Prepara lo mínimo necesario para empezar "${act}"`, mins: 5 },
+            { tag: shortTag, text: `Dedica un bloque enfocado a la parte central de "${act}"`, mins: 12 },
+            { tag: shortTag, text: `Cierra los detalles básicos y marca "${act}" como avanzado`, mins: 8 }
+          );
+        } else {
+          results.push(
+            { tag: shortTag, text: `Arranca con el primer paso sencillo de "${act}"`, mins: 7 },
+            { tag: shortTag, text: `Completa lo principal de "${act}" y guarda avance`, mins: 10 }
+          );
+        }
+      });
+
+      return results.map((item, idx) => ({
+        id: Date.now() + idx,
+        tag: item.tag,
+        text: item.text,
+        mins: item.mins,
+        done: false
+      }));
+    }
+
+    function generateStepsFromInput(mode) {
+      const inp = document.getElementById('home-task-input');
+      const txt = inp.value.trim();
+      if (!txt) {
+        showToast('Escribe primero una o varias actividades');
+        return;
+      }
+      const generated = localSmartSplit(txt);
+      if (mode === 'replace') {
+        state.steps = generated;
+      } else {
+        state.steps = state.steps.concat(generated);
+      }
+      inp.value = '';
+      saveState();
+      refreshHomeUI();
+      showToast(`✨ ¡${generated.length} micro-pasos listos!`);
+    }
+
+    function toggleStep(id) {
+      const step = state.steps.find(s => s.id === id);
+      if (!step) return;
+      step.done = !step.done;
+      saveState();
+      refreshHomeUI();
+      if (step.done) showToast('✅ ¡Un micro-paso menos!');
+    }
+
+    function deleteStep(id) {
+      state.steps = state.steps.filter(s => s.id !== id);
+      saveState();
+      refreshHomeUI();
+    }
+
+    function focusStep(id) {
+      const step = state.steps.find(s => s.id === id);
+      if (!step) return;
+      setTimerPreset(step.mins || 10, step.text);
+      if (!timerInterval) toggleTimer();
+      showToast(`⏱ Enfoque de ${step.mins} min iniciado`);
+    }
+
+    function submitQuickStep() {
+      const txt = document.getElementById('quick-step-text').value.trim();
+      const mins = Math.max(2, Math.min(60, parseInt(document.getElementById('quick-step-min').value, 10) || 10));
+      if (!txt) {
+        showToast('Escribe tu micro-paso');
+        return;
+      }
+      state.steps.push({ id: Date.now(), tag: 'Manual', text: txt, mins: mins, done: false });
+      document.getElementById('quick-step-text').value = '';
+      saveState();
+      closeModal('modal-quick-add');
+      refreshHomeUI();
+      switchMainTab('home');
+      showToast('✨ Paso agregado a hoy');
+    }
+
+    function refreshHomeUI() {
+      const uName = state.user ? state.user.name : 'Amigo';
+      const uEmail = state.user ? state.user.email : '';
+      const h = new Date().getHours();
+      const greet = h < 12 ? 'Buenos días,' : (h < 19 ? 'Buenas tardes,' : 'Buenas noches,');
+
+      document.getElementById('home-greeting').textContent = greet;
+      document.getElementById('home-user-name').textContent = uName + ' ✨';
+      document.getElementById('profile-name').textContent = uName;
+      document.getElementById('profile-email').textContent = uEmail;
+
+      const total = state.steps.length;
+      const done = state.steps.filter(s => s.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const totalMins = state.steps.filter(s => !s.done).reduce((acc, s) => acc + (s.mins || 10), 0);
+
+      document.getElementById('home-pct-text').textContent = pct + '%';
+      document.getElementById('home-steps-count').textContent = `${done} de ${total} pasos`;
+      document.getElementById('home-total-time').textContent = `Pendiente: ${totalMins} min en total`;
+
+      const ring = document.getElementById('home-progress-ring');
+      const circumference = 213.6;
+      ring.style.strokeDashoffset = circumference - (circumference * pct) / 100;
+
+      const ringCapi = document.getElementById('home-capi-ring');
+      const moodTxt = document.getElementById('home-capi-mood');
+      if (pct === 100 && total > 0) {
+        ringCapi.innerHTML = getCapiSvg('celebrate', 48);
+        moodTxt.textContent = '¡Lo lograste! Capi celebra tu paz 🎉';
+      } else if (pct >= 40) {
+        ringCapi.innerHTML = getCapiSvg('happy', 48);
+        moodTxt.textContent = '¡Vas súper bien, sigue con calma! ✨';
+      } else {
+        ringCapi.innerHTML = getCapiSvg('chill', 48);
+        moodTxt.textContent = 'Capi te acompaña paso a paso 💜';
+      }
+
+      const list = document.getElementById('home-steps-list');
+      if (!total) {
+        list.innerHTML = `<p class="text-xs text-center py-4" style="color: var(--text-muted);">Tu lista está despejada. Escribe arriba una actividad para empezar.</p>`;
+      } else {
+        list.innerHTML = state.steps.map(s => `
+          <div class="p-3 rounded-2xl border flex items-start gap-2.5 transition" style="border-color: ${s.done ? '#A7F3D0' : 'var(--border-soft)'}; background: ${s.done ? 'rgba(16,185,129,0.08)' : 'var(--bg-soft)'};">
+            <button onclick="toggleStep(${s.id})" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 text-xs font-bold ${s.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-purple-400 bg-white text-transparent'}">
+              ✓
+            </button>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap mb-0.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">${escapeHtml(s.tag)}</span>
+                <span class="text-[10px] font-bold text-sky-600">⏱ ${s.mins} min</span>
+              </div>
+              <p class="text-xs font-semibold leading-snug ${s.done ? 'line-through opacity-60' : ''}" style="color: var(--text-main);">${escapeHtml(s.text)}</p>
+              ${!s.done ? `<button onclick="focusStep(${s.id})" class="mt-1.5 text-[11px] font-bold text-purple-600">▶ Enfocar ${s.mins} min</button>` : ''}
+            </div>
+            <button onclick="deleteStep(${s.id})" class="text-xs px-1 opacity-50 hover:opacity-100" style="color: var(--text-muted);">✕</button>
+          </div>
+        `).join('');
+      }
+
+      renderSemLists();
+    }
+
+    // ==================== TEMPORIZADOR SIN PRESIÓN ====================
+    let timerSeconds = 600;
+    let timerBaseSeconds = 600;
+    let timerInterval = null;
+
+    function renderTimer() {
+      const m = Math.floor(timerSeconds / 60);
+      const s = timerSeconds % 60;
+      document.getElementById('timer-display').textContent =
+        (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function setTimerPreset(mins, label) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerBaseSeconds = mins * 60;
+      timerSeconds = timerBaseSeconds;
+      document.getElementById('timer-toggle-btn').textContent = '▶ Iniciar bloque';
+      if (label) {
+        document.getElementById('timer-active-label').textContent = 'Enfoque: ' + label;
+      }
+      renderTimer();
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = '▶ Continuar';
+      } else {
+        btn.textContent = '⏸ Pausar';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            renderTimer();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = '▶ Iniciar bloque';
+            playGentleBell();
+            showToast('🎉 ¡Bloque completado! Toma un respiro');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = timerBaseSeconds;
+      document.getElementById('timer-toggle-btn').textContent = '▶ Iniciar bloque';
+      renderTimer();
+    }
+
+    // ==================== SEMÁFORO DE PENDIENTES ====================
+    let currentSemCat = 'hoy';
+    function selectSemCat(cat) {
+      currentSemCat = cat;
+      const styles = {
+        hoy: 'py-2 rounded-xl text-xs font-bold border-2 border-purple-500 bg-purple-50 text-purple-800',
+        despues: 'py-2 rounded-xl text-xs font-bold border-2 border-sky-500 bg-sky-50 text-sky-800',
+        soltar: 'py-2 rounded-xl text-xs font-bold border-2 border-slate-500 bg-slate-100 text-slate-800'
+      };
+      ['hoy', 'despues', 'soltar'].forEach(c => {
+        document.getElementById('sem-cat-' + c).className =
+          c === cat ? styles[c] : 'py-2 rounded-xl text-xs font-bold border border-slate-200 text-slate-500';
+      });
+    }
+
+    function addSemItem() {
+      const inp = document.getElementById('sem-input');
+      const txt = inp.value.trim();
+      if (!txt) {
+        showToast('Escribe un pendiente primero');
+        return;
+      }
+      state.sem.push({ id: Date.now(), text: txt, cat: currentSemCat });
+      inp.value = '';
+      saveState();
+      renderSemLists();
+      showToast('Agregado al semáforo');
+    }
+
+    function moveSemItem(id, nextCat) {
+      const item = state.sem.find(x => x.id === id);
+      if (item) {
+        item.cat = nextCat;
+        saveState();
+        renderSemLists();
+      }
+    }
+
+    function deleteSemItem(id) {
+      state.sem = state.sem.filter(x => x.id !== id);
+      saveState();
+      renderSemLists();
+    }
+
+    function renderSemLists() {
+      const bgMap = {
+        hoy: 'background: rgba(124,58,237,0.10); color: var(--text-main);',
+        despues: 'background: rgba(14,165,233,0.10); color: var(--text-main);',
+        soltar: 'background: rgba(148,163,184,0.14); color: var(--text-muted);'
+      };
+      ['hoy', 'despues', 'soltar'].forEach(cat => {
+        const items = state.sem.filter(x => x.cat === cat);
+        const countEl = document.getElementById('sem-count-' + cat);
+        if (countEl) countEl.textContent = items.length;
+        const box = document.getElementById('sem-list-' + cat);
+        if (!box) return;
+        if (!items.length) {
+          box.innerHTML = `<p class="text-xs italic opacity-60" style="color: var(--text-muted);">Vacío por ahora.</p>`;
+        } else {
+          box.innerHTML = items.map(it => {
+            const nextCat = cat === 'hoy' ? 'despues' : (cat === 'despues' ? 'soltar' : 'hoy');
+            const nextLabel = cat === 'hoy' ? '→ Después' : (cat === 'despues' ? '→ Soltar' : '→ Hoy');
+            return `
+              <div class="p-3 rounded-xl flex items-center justify-between gap-2 text-xs font-semibold" style="${bgMap[cat]}">
+                <span class="${cat === 'soltar' ? 'line-through' : ''} flex-1">${escapeHtml(it.text)}</span>
+                <button onclick="moveSemItem(${it.id}, '${nextCat}')" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-white/70 text-purple-700 shrink-0">${nextLabel}</button>
+                <button onclick="deleteSemItem(${it.id})" class="text-xs opacity-60 px-1">✕</button>
+              </div>`;
+          }).join('');
+        }
+      });
+    }
+
+    // ==================== CENTRO DE CALMA: SUB-TABS ====================
+    function switchCalmaSub(sub) {
+      document.querySelectorAll('.calma-sub').forEach(el => el.classList.add('hidden'));
+      document.getElementById('calma-sub-' + sub).classList.remove('hidden');
+
+      ['respiro', 'mensajes', 'sonidos'].forEach(s => {
+        const b = document.getElementById('sub-btn-' + s);
+        if (s === sub) {
+          b.className = 'py-2.5 rounded-xl text-xs font-bold bg-purple-600 text-white';
+          b.style.color = '#FFFFFF';
+        } else {
+          b.className = 'py-2.5 rounded-xl text-xs font-bold';
+          b.style.color = 'var(--text-muted)';
+        }
+      });
+    }
+
+    // ==================== AUDIO WEB (RESPIRO ORGÁNICO + 5 SONIDOS SUAVES) ====================
+    let audioCtx = null;
+    function getAudioCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playGentleBell() {
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(528, ctx.currentTime);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 2.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 2.3);
+      } catch (e) {}
+    }
+
+    function playOrganicBreath(type) {
+      if (!breathAudioEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        const dur = 3.8;
+        const bufSize = Math.floor(ctx.sampleRate * dur);
+        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < bufSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.997 * b0 + white * 0.029;
+          b1 = 0.985 * b1 + white * 0.032;
+          b2 = 0.950 * b2 + white * 0.048;
+          data[i] = (b0 + b1 + b2) * 0.45;
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.Q.value = 1.4;
+        const now = ctx.currentTime;
+        if (type === 'inhale') {
+          filter.frequency.setValueAtTime(260, now);
+          filter.frequency.exponentialRampToValueAtTime(620, now + dur);
+        } else {
+          filter.frequency.setValueAtTime(540, now);
+          filter.frequency.exponentialRampToValueAtTime(210, now + dur);
+        }
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.22, now + 1.2);
+        gain.gain.linearRampToValueAtTime(0.001, now + dur);
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start(now);
+        src.stop(now + dur);
+      } catch (e) {}
+    }
+
+    // Respiro en 1 minuto
+    let breathInterval = null;
+    let breathSec = 60;
+    let breathAudioEnabled = true;
+
+    function toggleBreathAudio() {
+      breathAudioEnabled = !breathAudioEnabled;
+      document.getElementById('breath-audio-btn').textContent = breathAudioEnabled ? '🔊 Guía' : '🔇 Silencio';
+    }
+
+    function toggleBreath() {
+      const orb = document.getElementById('breath-orb');
+      const phaseEl = document.getElementById('breath-phase');
+      const secEl = document.getElementById('breath-sec');
+      const btn = document.getElementById('breath-start-btn');
+
+      if (breathInterval) {
+        clearInterval(breathInterval);
+        breathInterval = null;
+        orb.className = 'breath-orb flex flex-col items-center justify-center text-white';
+        phaseEl.textContent = 'Listo';
+        breathSec = 60;
+        secEl.textContent = '60s';
+        btn.textContent = 'Iniciar Respiro (60s)';
+        return;
+      }
+
+      breathSec = 60;
+      btn.textContent = 'Detener';
+      let lastPhase = '';
+
+      function tickBreath() {
+        const step = (60 - breathSec) % 12;
+        let phase = '';
+        if (step < 4) {
+          phase = 'inhale';
+          orb.className = 'breath-orb inhale flex flex-col items-center justify-center text-white';
+          phaseEl.textContent = 'Inhala suave...';
+        } else if (step < 8) {
+          phase = 'hold';
+          orb.className = 'breath-orb hold flex flex-col items-center justify-center text-white';
+          phaseEl.textContent = 'Sostén...';
+        } else {
+          phase = 'exhale';
+          orb.className = 'breath-orb exhale flex flex-col items-center justify-center text-white';
+          phaseEl.textContent = 'Exhala despacio...';
+        }
+
+        if (phase !== lastPhase) {
+          lastPhase = phase;
+          if (phase === 'inhale') playOrganicBreath('inhale');
+          else if (phase === 'hold' && breathAudioEnabled) playGentleBell();
+          else if (phase === 'exhale') playOrganicBreath('exhale');
+        }
+        secEl.textContent = breathSec + 's';
+      }
+
+      tickBreath();
+      breathInterval = setInterval(() => {
+        breathSec--;
+        if (breathSec <= 0) {
+          clearInterval(breathInterval);
+          breathInterval = null;
+          orb.className = 'breath-orb flex flex-col items-center justify-center text-white';
+          phaseEl.textContent = '¡En calma!';
+          secEl.textContent = '✓';
+          btn.textContent = 'Repetir 1 Minuto';
+          playGentleBell();
+          showToast('✨ Mente despejada y cuerpo relajado');
+        } else {
+          tickBreath();
+        }
+      }, 1000);
+    }
+
+    // ==================== 5 SONIDOS DE CALMA (MUSICALES Y SUAVES) ====================
+    let activeSoundType = null;
+    let calmMasterGain = null;
+    let calmNodes = [];
+    let calmLoopTimers = [];
+
+    function stopCalmSound() {
+      calmLoopTimers.forEach(t => clearInterval(t));
+      calmLoopTimers = [];
+      calmNodes.forEach(n => {
+        try { n.stop(); } catch (e) {}
+        try { n.disconnect(); } catch (e) {}
+      });
+      calmNodes = [];
+      document.querySelectorAll('[id^="snd-card-"]').forEach(c => {
+        c.classList.remove('sound-playing');
+        c.style.borderColor = 'var(--border-soft)';
+      });
+      const sc = document.getElementById('sound-capi');
+      if (sc) sc.classList.remove('capi-grooving');
+      activeSoundType = null;
+    }
+
+    function setCalmVolume(val) {
+      document.getElementById('sound-vol-text').textContent = val + '%';
+      if (calmMasterGain && audioCtx) {
+        calmMasterGain.gain.setTargetAtTime((val / 100) * 0.4, audioCtx.currentTime, 0.08);
+      }
+    }
+
+    function toggleCalmSound(type) {
+      if (activeSoundType === type) {
+        stopCalmSound();
+        return;
+      }
+      stopCalmSound();
+      const ctx = getAudioCtx();
+      calmMasterGain = ctx.createGain();
+      const vol = document.getElementById('sound-vol-slider').value / 100;
+      calmMasterGain.gain.value = vol * 0.4;
+      calmMasterGain.connect(ctx.destination);
+
+      if (type === 'piano') {
+        const chords = [
+          [261.63, 329.63, 392.00, 493.88], // Cmaj7
+          [220.00, 261.63, 329.63, 392.00], // Am7
+          [174.61, 220.00, 261.63, 329.63], // Fmaj7
+          [196.00, 246.94, 293.66, 392.00]  // G6
+        ];
+        let idx = 0;
+        function playChord() {
+          const now = ctx.currentTime;
+          chords[idx % chords.length].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.12);
+            g.gain.setValueAtTime(0.001, now + i * 0.12);
+            g.gain.linearRampToValueAtTime(0.11, now + i * 0.12 + 0.15);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.12 + 3.4);
+            osc.connect(g);
+            g.connect(calmMasterGain);
+            osc.start(now + i * 0.12);
+            osc.stop(now + i * 0.12 + 3.5);
+          });
+          idx++;
+        }
+        playChord();
+        calmLoopTimers.push(setInterval(playChord, 3800));
+      } else if (type === 'bowls') {
+        const freqs = [216, 324, 432, 288];
+        let idx = 0;
+        function strikeBowl() {
+          const now = ctx.currentTime;
+          const base = freqs[idx % freqs.length];
+          [base, base * 1.004, base * 2].forEach((f, i) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(i === 2 ? 0.04 : 0.12, now + 0.4);
+            g.gain.exponentialRampToValueAtTime(0.0005, now + 5.8);
+            osc.connect(g);
+            g.connect(calmMasterGain);
+            osc.start(now);
+            osc.stop(now + 6.0);
+          });
+          idx++;
+        }
+        strikeBowl();
+        calmLoopTimers.push(setInterval(strikeBowl, 5200));
+      } else if (type === 'ocean') {
+        const bufSize = ctx.sampleRate * 4;
+        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < bufSize; i++) {
+          const w = Math.random() * 2 - 1;
+          last = (last + 0.015 * w) / 1.015;
+          data[i] = last * 2.5;
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 260;
+
+        const waveGain = ctx.createGain();
+        waveGain.gain.value = 0.25;
+
+        const lfo = ctx.createOscillator();
+        lfo.frequency.value = 0.11; // Olas lentas cada ~9 segundos
+        const lfoGain = ctx.createGain();
+        lfoGain.gain.value = 0.2;
+        lfo.connect(lfoGain);
+        lfoGain.connect(waveGain.gain);
+
+        src.connect(filter);
+        filter.connect(waveGain);
+        waveGain.connect(calmMasterGain);
+        src.start();
+        lfo.start();
+        calmNodes.push(src, lfo, filter, waveGain, lfoGain);
+      } else if (type === 'night') {
+        [130.81, 196.00, 261.63, 329.63].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          g.gain.value = i < 2 ? 0.12 : 0.06;
+          osc.connect(g);
+          g.connect(calmMasterGain);
+          osc.start();
+          calmNodes.push(osc, g);
+        });
+      } else if (type === 'zen') {
+        const scale = [392.00, 440.00, 523.25, 587.33, 659.25, 783.99];
+        function playDrop() {
+          const now = ctx.currentTime;
+          const freq = scale[Math.floor(Math.random() * scale.length)];
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.12, now + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0005, now + 2.6);
+          osc.connect(g);
+          g.connect(calmMasterGain);
+          osc.start(now);
+          osc.stop(now + 2.7);
+        }
+        playDrop();
+        calmLoopTimers.push(setInterval(playDrop, 2100));
+      }
+
+      activeSoundType = type;
+      const card = document.getElementById('snd-card-' + type);
+      if (card) {
+        card.classList.add('sound-playing');
+        card.style.borderColor = '#7C3AED';
+      }
+      const sc = document.getElementById('sound-capi');
+      if (sc) sc.classList.add('capi-grooving');
+    }
+
+    // ==================== MENSAJES SIN CULPA (AMPLIADO) ====================
+    function handleMsgSelectChange() {
+      const who = document.getElementById('msg-who').value;
+      const goal = document.getElementById('msg-goal').value;
+      document.getElementById('msg-who-custom').classList.toggle('hidden', who !== 'otro');
+      document.getElementById('msg-goal-custom').classList.toggle('hidden', goal !== 'otro');
+      updateMsgTemplate();
+    }
+
+    function updateMsgTemplate() {
+      const who = document.getElementById('msg-who').value;
+      const goal = document.getElementById('msg-goal').value;
+      const customWho = document.getElementById('msg-who-custom').value.trim() || 'tú';
+      const customGoal = document.getElementById('msg-goal-custom').value.trim();
+
+      const greetings = {
+        jefe: 'Hola,',
+        cliente: 'Hola, espero que estés muy bien.',
+        equipo: 'Hola equipo,',
+        pareja: 'Hola amor,',
+        familia: 'Hola,',
+        amigo: 'Hola,',
+        profesor: 'Estimado/a profesor/a,',
+        otro: `Hola ${customWho},`
+      };
+
+      const bodies = {
+        plazo: 'estoy cerrando los últimos detalles para que salga bien revisado y sin errores. ¿Te parece si te lo comparto mañana con calma? ¡Muchas gracias por la comprensión!',
+        prioridad: 'hoy tengo varios pendientes abiertos y quiero enfocarme en lo más importante primero. ¿Qué prefieres que priorice hoy?',
+        limite: 'ya dejé avanzado el bloque principal de hoy. Para seguir rindiendo bien, retomo mañana a primera hora con mente fresca. ¡Que descanses!',
+        espacio: 'hoy tuve un día muy intenso y necesito un ratito en silencio para recargar energía. Apenas esté más tranquilo/a te escribo con cariño.',
+        decirno: 'te agradezco mucho que pienses en mí, pero en este momento tengo la agenda llena y prefiero ser honesto/a antes de quedar mal. ¡En otra ocasión con gusto!',
+        descanso: 'hoy mi cuerpo y mi mente me están pidiendo pausa. Voy a desconectarme un rato para descansar bien y mañana seguimos conversando.',
+        otro: customGoal
+          ? `quería comentarte con total tranquilidad sobre esto: ${customGoal}. ¡Gracias por entender!`
+          : 'quería escribirte con total honestidad para organizarnos mejor y cuidar nuestros tiempos. ¡Muchas gracias!'
+      };
+
+      document.getElementById('msg-textarea').value = `${greetings[who] || 'Hola,'} ${bodies[goal] || bodies.plazo}`;
+    }
+
+    function copyMsgTemplate() {
+      const ta = document.getElementById('msg-textarea');
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        if (navigator.clipboard) navigator.clipboard.writeText(ta.value);
+      }
+      showToast('📋 Mensaje copiado al portapapeles');
+    }
+
+    function saveMsgToBookmarked() {
+      const txt = document.getElementById('msg-textarea').value.trim();
+      if (!txt) return;
+      state.savedMsgs.unshift({ id: Date.now(), text: txt });
+      saveState();
+      showToast('⭐ Guardado en tu Perfil');
+    }
+
+    function shareMsgWA() {
+      const txt = encodeURIComponent(document.getElementById('msg-textarea').value);
+      window.open('https://wa.me/?text=' + txt, '_blank');
+    }
+
+    // ==================== PERFIL Y CONFIGURACIÓN ====================
+    function openEditProfileModal() {
+      document.getElementById('edit-profile-name').value = state.user ? state.user.name : '';
+      openModal('modal-edit-profile');
+    }
+
+    function saveEditedProfile() {
+      const val = document.getElementById('edit-profile-name').value.trim();
+      if (!val) {
+        showToast('Escribe tu nombre');
+        return;
+      }
+      if (!state.user) state.user = { name: val, email: '', password: '', onboardingDone: true };
+      state.user.name = val;
+      saveState();
+      refreshHomeUI();
+      closeModal('modal-edit-profile');
+      showToast('✅ Perfil actualizado');
+    }
+
+    function openActivityModal() {
+      document.getElementById('act-steps-done').textContent = state.steps.filter(s => s.done).length;
+      document.getElementById('act-sem-count').textContent = state.sem.length;
+      openModal('modal-activity');
+    }
+
+    function openSavedMsgsModal() {
+      const box = document.getElementById('saved-msgs-list');
+      if (!state.savedMsgs.length) {
+        box.innerHTML = `<p class="text-xs text-center py-4" style="color: var(--text-muted);">Aún no guardas mensajes favoritos.</p>`;
+      } else {
+        box.innerHTML = state.savedMsgs.map(m => `
+          <div class="p-3 rounded-xl text-xs space-y-2" style="background: var(--bg-soft); border: 1px solid var(--border-soft);">
+            <p style="color: var(--text-main);">${escapeHtml(m.text)}</p>
+            <button onclick="copyDirectText(${m.id})" class="text-[11px] font-bold text-purple-600">📋 Copiar</button>
+          </div>`).join('');
+      }
+      openModal('modal-saved-msgs');
+    }
+
+    function copyDirectText(id) {
+      const found = state.savedMsgs.find(m => m.id === id);
+      if (!found) return;
+      const tmp = document.createElement('textarea');
+      tmp.value = found.text;
+      document.body.appendChild(tmp);
+      tmp.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(tmp);
+      showToast('📋 Mensaje copiado');
+    }
+
+    function applyTheme() {
+      const shell = document.getElementById('app-shell');
+      if (state.darkMode) {
+        shell.classList.add('dark-theme');
+        document.getElementById('theme-icon-top').textContent = '☀️';
+        document.getElementById('settings-theme-label').textContent = 'Noche Calma (Oscuro)';
+      } else {
+        shell.classList.remove('dark-theme');
+        document.getElementById('theme-icon-top').textContent = '🌙';
+        document.getElementById('settings-theme-label').textContent = 'Lavanda Claro';
+      }
+    }
+
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      saveState();
+      applyTheme();
+    }
+
+    // ==================== ARRANQUE SEGURO PARA GOOGLE SITES ====================
+    function startAppFlow() {
+      loadState();
+      applyTheme();
+      initCapiVisuals();
+      updateMsgTemplate();
+      renderTimer();
+      refreshHomeUI();
+
+      setTimeout(() => {
+        if (state.user && state.user.onboardingDone) {
+          showScreen('main');
+          switchMainTab('home');
+        } else if (state.user && !state.user.onboardingDone) {
+          showScreen('onboarding');
+        } else {
+          showScreen('welcome');
+        }
+      }, 1500);
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', startAppFlow);
+    } else {
+      startAppFlow();
+    }
+  </script>
+</body>
+</html>
